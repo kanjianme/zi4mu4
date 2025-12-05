@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图片字幕生成小工具</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <div class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">✿</div>
+      <div class="name">图片字幕生成工具</div>
+    </div>
+    <div class="section">
+      <div class="section-title">图片上传</div>
+      <div class="upload" id="upload">
+        <input type="file" id="fileInput" accept="image/*" multiple>
+        <button id="chooseBtn">选择图片</button>
+        <div class="hint">支持一次性上传最多 10 张，亦可拖拽</div>
+      </div>
+      <div class="actions-row">
+        <button id="replaceImage">替换图片</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">字幕内容</div>
+      <div class="inline-row">
+        <label><input type="checkbox" id="autoSplit"> 粘贴自动拆分</label>
+      </div>
+      <textarea id="subtitleInput" rows="8" placeholder="每行一条字幕"></textarea>
+      <div class="inline-row">
+        <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="watermarkEnabled"> 水印</label>
+        <input type="text" id="watermarkText" placeholder="水印文本（可选）" />
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">样式与布局</div>
+      <div class="grid">
+        <label>字体
+          <select id="fontFamily">
+            <option value="'Noto Sans SC','Microsoft YaHei','PingFang SC','Arial',sans-serif">默认中文无衬线</option>
+            <option value="'Microsoft YaHei','Arial',sans-serif">微软雅黑</option>
+            <option value="'PingFang SC','Arial',sans-serif">苹方</option>
+            <option value="'SimHei','Arial',sans-serif">黑体</option>
+          </select>
+        </label>
+        <label>字重
+          <select id="fontWeight">
+            <option value="normal">常规</option>
+            <option value="bold" selected>加粗</option>
+          </select>
+        </label>
+        <label>字号(px)
+          <input type="number" id="fontSize" min="16" max="120" value="40">
+        </label>
+        <label>颜色
+          <input type="color" id="fontColor" value="#000000">
+        </label>
+        
+      </div>
+
+      <div class="actions-row">
+        <button id="resetParams">重置参数</button>
+      </div>
+
+      <div class="actions-row">
+        <button id="downloadPNG">生成PNG并下载</button>
+        <button id="downloadJPEG">生成JPEG并下载</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="preview">
+    <div class="preview-header">预览</div>
+    <canvas id="previewCanvas"></canvas>
+    <div class="overlay" id="overlay"></div>
+    <div class="preview-footer">
+      <label>预览缩放(%)</label>
+      <input type="range" id="previewScale" min="50" max="200" value="100">
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
